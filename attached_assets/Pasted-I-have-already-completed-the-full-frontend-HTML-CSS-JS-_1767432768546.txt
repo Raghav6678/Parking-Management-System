@@ -1,0 +1,252 @@
+I have already completed the full frontend (HTML, CSS, JS) for a Parking Lot Management System.
+All UI pages are already designed and should NOT be changed visually.
+Your task is to implement the backend and connect it to the existing frontend using PHP + MySQL.
+
+TECH STACK:
+- Backend: PHP (procedural, simple)
+- Database: MySQL
+- Server: XAMPP
+- Frontend: Already completed HTML/CSS/JS
+
+IMPORTANT RULES:
+- Do NOT redesign frontend UI
+- Only connect backend logic to existing forms and buttons
+- Use mysqli (not PDO)
+- Use simple PHP, no frameworks
+- Return HTML output (not JSON)
+- Add comments explaining SQL queries
+- Assume database already exists with dummy data
+
+--------------------------------
+DATABASE SCHEMA (ALREADY CREATED)
+--------------------------------
+
+Table: Employees
+Columns:
+- employee_id INT AUTO_INCREMENT PRIMARY KEY
+- employee_name VARCHAR(100)
+- role VARCHAR(50)
+- shift_time VARCHAR(50)
+
+--------------------------------
+
+Table: Vehicles
+Columns:
+- vehicle_id INT AUTO_INCREMENT PRIMARY KEY
+- vehicle_number VARCHAR(20)
+- owner_name VARCHAR(100)
+- vehicle_type VARCHAR(20)
+
+--------------------------------
+
+Table: Parking_Slots
+Columns:
+- slot_id INT AUTO_INCREMENT PRIMARY KEY
+- slot_number VARCHAR(10)
+- slot_type VARCHAR(20)
+- status ENUM('Free','Occupied')
+
+--------------------------------
+
+Table: Parking_Rates
+Columns:
+- rate_id INT AUTO_INCREMENT PRIMARY KEY
+- vehicle_type VARCHAR(20)
+- rate_per_hour DECIMAL(6,2)
+
+--------------------------------
+
+Table: Tickets
+Columns:
+- ticket_id INT AUTO_INCREMENT PRIMARY KEY
+- vehicle_id INT
+- slot_id INT
+- employee_id INT
+- checkin_time DATETIME
+- checkout_time DATETIME
+- status ENUM('Active','Closed')
+
+--------------------------------
+
+Table: Payment_Methods
+Columns:
+- method_id INT AUTO_INCREMENT PRIMARY KEY
+- method_name VARCHAR(20)
+
+--------------------------------
+
+Table: Payments
+Columns:
+- payment_id INT AUTO_INCREMENT PRIMARY KEY
+- ticket_id INT
+- amount DECIMAL(10,2)
+- payment_time DATETIME
+- method_id INT
+
+--------------------------------
+
+Table: Slot_History
+Columns:
+- slot_id INT
+- vehicle_id INT
+- checkin_time DATETIME
+- checkout_time DATETIME
+PRIMARY KEY (slot_id, vehicle_id, checkin_time)
+
+--------------------------------
+BACKEND REQUIREMENTS – PAGE BY PAGE
+--------------------------------
+
+1. LOGIN PAGE
+- Validate employee_name from Employees table
+- Password can be dummy (static or ignored)
+- If employee exists → redirect to dashboard
+- If not → show error
+
+SQL:
+SELECT * FROM Employees WHERE employee_name = ?
+
+--------------------------------
+
+2. DASHBOARD PAGE
+Fetch and display:
+- Total parking slots
+- Free slots count
+- Occupied slots count
+- Active tickets count
+- Total revenue
+
+Tables:
+- Parking_Slots
+- Tickets
+- Payments
+
+SQL:
+COUNT, SUM
+
+--------------------------------
+
+3. EMPLOYEES PAGE
+- Display all employees
+- Optional: add new employee
+
+Table:
+- Employees
+
+SQL:
+SELECT, INSERT
+
+--------------------------------
+
+4. SLOT MANAGEMENT PAGE
+- Display all slots
+- Add new slot
+- Update slot type or status
+
+Table:
+- Parking_Slots
+
+SQL:
+SELECT, INSERT, UPDATE
+
+--------------------------------
+
+5. SLOT MAP PAGE
+- Display slot number, type, status
+
+Table:
+- Parking_Slots
+
+SQL:
+SELECT
+
+--------------------------------
+
+6. VEHICLE CHECK-IN PAGE
+- Insert vehicle if not exists
+- Assign free slot
+- Create ticket
+- Update slot status to Occupied
+
+Tables:
+- Vehicles
+- Tickets
+- Parking_Slots
+
+SQL:
+SELECT, INSERT, UPDATE
+
+--------------------------------
+
+7. CHECK-OUT PAGE
+- Fetch active ticket by ticket_id or vehicle_number
+- Calculate duration
+- Fetch rate from Parking_Rates
+- Calculate amount
+- Close ticket
+- Insert payment
+- Free slot
+- Insert into Slot_History
+
+Tables:
+- Tickets
+- Vehicles
+- Parking_Rates
+- Payments
+- Parking_Slots
+- Slot_History
+- Payment_Methods
+
+SQL:
+SELECT, JOIN, INSERT, UPDATE
+
+--------------------------------
+
+8. PAYMENTS PAGE
+- Display all payments with payment method name
+
+Tables:
+- Payments
+- Payment_Methods
+
+SQL:
+SELECT, JOIN
+
+--------------------------------
+
+9. REPORTS PAGE
+Display:
+- Total revenue
+- Slot usage count
+- Vehicle count
+- Payment method usage
+
+Tables:
+- Payments
+- Slot_History
+- Tickets
+
+SQL:
+GROUP BY, COUNT, SUM, JOIN
+
+--------------------------------
+GENERAL BACKEND INSTRUCTIONS
+--------------------------------
+- Create db.php for database connection
+- One PHP file per page is acceptable
+- Use POST for form submissions
+- Use GET for data fetch
+- Keep code readable and commented
+
+--------------------------------
+FINAL GOAL
+--------------------------------
+- UI should perform real SQL operations
+- Data should be fetched from at least 5 tables
+- Project should clearly demonstrate DBMS concepts:
+  SELECT, INSERT, UPDATE, JOIN, aggregation, foreign keys
+
+Start implementation step-by-step with:
+1. Database connection (db.php)
+2. Login page backend
+3. Dashboard backend

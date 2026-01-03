@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Slot Management Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Slot Management Page</h1>
+
+  <div class="container">
+
+    <!-- Add Slot Section -->
+    <h3>Add New Parking Slot</h3>
+    <div class="form-group">
+      <input type="text" id="slotNumber" placeholder="Slot Number">
+      <input type="text" id="level" placeholder="Level / Floor">
+      <select id="slotType">
+        <option value="Regular">Regular</option>
+        <option value="EV">EV</option>
+        <option value="Handicapped">Handicapped</option>
+      </select>
+      <button onclick="addSlot()">Add Slot</button>
+    </div>
+
+    <!-- Slot Table -->
+    <h3>All Parking Slots</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Slot Number</th>
+          <th>Level</th>
+          <th>Slot Type</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="slotTable">
+        <!-- Slots will appear here -->
+      </tbody>
+    </table>
+
+  </div>
+
+  <script>
+    let slots = [];
+    let slotId = 1;
+
+    function addSlot() {
+      const slotNumber = document.getElementById("slotNumber").value;
+      const level = document.getElementById("level").value;
+      const slotType = document.getElementById("slotType").value;
+
+      if (slotNumber === "" || level === "") {
+        alert("Please enter all details");
+        return;
+      }
+
+      const slot = {
+        id: slotId++,
+        slotNumber,
+        level,
+        slotType,
+        status: "Enabled"
+      };
+
+      slots.push(slot);
+      displaySlots();
+
+      document.getElementById("slotNumber").value = "";
+      document.getElementById("level").value = "";
+    }
+
+    function toggleStatus(id) {
+      slots = slots.map(slot => {
+        if (slot.id === id) {
+          slot.status = slot.status === "Enabled" ? "Disabled" : "Enabled";
+        }
+        return slot;
+      });
+      displaySlots();
+    }
+
+    function displaySlots() {
+      const table = document.getElementById("slotTable");
+      table.innerHTML = "";
+
+      slots.forEach(slot => {
+        table.innerHTML += `
+          <tr>
+            <td>${slot.id}</td>
+            <td>${slot.slotNumber}</td>
+            <td>${slot.level}</td>
+            <td>${slot.slotType}</td>
+            <td class="${slot.status === 'Enabled' ? 'enabled' : 'disabled'}">
+              ${slot.status}
+            </td>
+            <td>
+  <button onclick="updateSlot(${slot.id})">Update</button>
+              <button onclick="toggleStatus(${slot.id})">
+                ${slot.status === 'Enabled' ? 'Disable' : 'Enable'}
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+function updateSlot(id) {
+  let newLevel = prompt("Enter new Level / Floor:");
+  let newSlotType = prompt("Enter new Slot Type (Regular / EV / Handicapped):");
+
+  if (newLevel && newSlotType) {
+    slots = slots.map(slot => {
+      if (slot.id === id) {
+        slot.level = newLevel;
+        slot.slotType = newSlotType;
+      }
+      return slot;
+    });
+    displaySlots();
+  } else {
+    alert("Update cancelled");
+  }
+}
+  </script>
+</body>
+</html>

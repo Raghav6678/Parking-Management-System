@@ -1,0 +1,742 @@
+/* ------------LOGIN PAGE------------ */
+* {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat", sans-serif;
+    background: radial-gradient(circle at top, #6B1D1D, #2A0F0F);
+
+    height: 100%;
+}
+
+.navbar {
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background: #7F1D1D;  
+    color: #FFFFFF;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 45px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+.center-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 70px);
+}
+
+.login-box {
+    background: #0F0A0A;  
+    padding: 30px 35px;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.7);
+    text-align: center;
+}
+
+.login-box h3 {
+    margin-bottom: 20px;
+    color: #FFFFFF;
+    font-size: 30px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 12px 0;
+    border-radius: 6px;
+    border: 1px solid #726f6f;
+    outline: none;
+    font-size: 14px;
+    background: #FFFFFF;
+    color: #111;
+}
+
+.login-box input:focus {
+    border-color: #000000;  
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #7f1e1d;  
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #B91C1C; 
+}
+
+.note {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #4d4d4d;  
+}
+
+/* ------------DASHBOARD------------ */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #6B1D1D, #1A0707); 
+  min-height: 100vh;
+  color: white;
+}
+
+.navbar {
+  width: 100%;
+  padding: 16px 0;
+  background: rgba(127, 29, 29, 0.85);  
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+}
+
+.logout-btn {
+  position: absolute;
+  right: 20px;
+  top: 13px;
+  padding: 8px 14px;
+  background: #2A0F0F;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #7F1D1D;
+}
+
+.dashboard {
+  padding: 30px;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 100px;
+}
+
+.card {
+  padding: 25px;
+  border-radius: 15px;
+  background: rgba(15, 10, 10, 0.75);  
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.8);
+  text-align: center;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #FFFFFF;
+}
+
+.card p {
+  margin-top: 10px;
+  letter-spacing: 1px;
+  color: #fafafa;   
+}
+
+.nav-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   
+  gap: 25px;                               
+  margin: 30px auto 0 auto;               
+  max-width: 1100px;                      
+}
+
+
+.nav-btn {
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #DC2626, #7F1D1D);  
+  cursor: pointer;
+  transition: 0.3s;
+  color: white;
+}
+
+.nav-btn:hover {
+  background: linear-gradient(135deg, #B91C1C, #450A0A);
+  transform: scale(1.05);
+}
+.navSection h1{
+    display: flex;
+    justify-content: center;
+}
+.dashboard h1{
+    display: flex;
+    justify-content: center;
+}
+
+/* ------------SLOT MAP------------ */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6B1D1D, #1A0707);
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+h2 {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #FFFFFF;
+}
+
+.slot-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 15px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.slot {
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+    background: rgba(15, 10, 10, 0.85);  
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+}
+
+.free {
+    background-color: #16A34A;   
+}
+
+.occupied {
+    background-color: #DC2626;   
+}
+
+.slot:hover {
+    transform: scale(1.05);
+}
+.tools{
+  margin-bottom: 40px;
+}
+
+#detailsBox {
+    margin-top: 25px;
+    background: rgba(15, 10, 10, 0.9);   
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 0 18px rgba(0,0,0,0.7);
+    display: none;
+    color: #ffffff;  
+}
+
+/* ------------VEHICLE CHECK-IN------------ */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6B1D1D, #1A0707);
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    background: rgba(15, 10, 10, 0.92);   
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 18px rgba(0,0,0,0.7);
+}
+
+h1 {
+    text-align: center;
+    color: #FFFFFF;
+}
+
+.menu {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.menu button {
+    margin: 5px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #DC2626, #7F1D1D);  
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.menu button:hover {
+    background: linear-gradient(135deg, #B91C1C, #450A0A);
+}
+
+.page {
+    display: none; 
+}
+
+.active {
+    display: block; 
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    font-weight: bold;
+    color: #dfa4a4;  
+}
+
+input, select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #FCA5A5;
+    background: #FFFFFF;
+    color: #111;
+}
+
+input[type="submit"] {
+    background: #DC2626;
+    color: white;
+    cursor: pointer;
+    width: 150px;
+    border: none;
+}
+
+input[type="submit"]:hover {
+    background: #B91C1C;
+}
+.container h1{
+    border: 2px solid rgb(251, 174, 174);
+    background-color: #752a2a;
+    border-radius: 9px;
+    width: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+.btn{
+    position: relative;
+}
+.xbutton{
+    position: absolute;
+    right: 0;
+    background: #DC2626;    
+    color: white;
+    cursor: pointer;
+    width: 150px;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    margin-left: 10px;
+}
+
+.xbutton:hover {
+    background: #B91C1C;     
+}
+
+
+/* ------------VEHICLE CHECK-OUT------------ */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #6B1D1D, #1A0707);
+}
+
+.checkout-container {
+  width: 400px;
+  margin: 80px auto;
+  background: rgba(15, 10, 10, 0.92);  
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0px 0px 18px rgba(0,0,0,0.7);
+  color: white;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #FFFFFF;
+}
+
+.search-box input {
+  width: 70%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid #FCA5A5;
+  background: #FFFFFF;
+  color: #111;
+}
+
+.search-box button {
+  padding: 9px 12px;
+  background: linear-gradient(135deg, #DC2626, #7F1D1D); 
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.search-box button:hover {
+  background: linear-gradient(135deg, #B91C1C, #450A0A);
+}
+
+.ticket-box {
+  margin-top: 20px;
+  padding: 10px;
+  background: rgba(15, 10, 10, 0.85);   
+  border-radius: 8px;
+  display: none;
+  color: #FCA5A5;
+}
+
+.ticket-box p {
+  text-align: left;
+  color: #FFFFFF;
+}
+
+.confirm-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: #DC2626; 
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.confirm-btn:hover {
+  background: #B91C1C;
+}
+
+#message {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #FCA5A5;   
+}
+
+/* ------------PAYMENTS------------ */
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: linear-gradient(135deg, #6B1D1D, #1A0707);
+    color: white;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #FFFFFF;
+}
+
+table {
+    width: 70%;
+    margin: auto;
+    border-collapse: collapse;
+    background: rgba(15, 10, 10, 0.95);   /* Premium dark table */
+    box-shadow: 0 0 18px rgba(0,0,0,0.7);
+}
+
+th, td {
+    border: 1px solid #7F1D1D;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: linear-gradient(135deg, #DC2626, #7F1D1D);  /* Theme 3 header */
+    color: white;
+}
+
+td {
+    color: #FCA5A5;   
+}
+
+tr:nth-child(even) {
+    background: rgba(127, 29, 29, 0.15);
+}
+
+.total {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #FCA5A5;
+}
+
+/* ------------EMPLOYEE------------ */
+body {
+    font-family: Arial;
+    padding: 20px;
+    background: linear-gradient(135deg, #6B1D1D, #1A0707);
+    color: white;
+}
+
+input, button {
+    margin: 5px;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+}
+
+input {
+    background: #FFFFFF;
+    color: #111;
+}
+
+button {
+    background: #DC2626;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #B91C1C;
+}
+
+h2 {
+    color: #FFFFFF;
+    margin-top: 20px;
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: rgba(15, 10, 10, 0.95);
+    box-shadow: 0 0 18px rgba(0,0,0,0.7);
+}
+
+th, td {
+    border: 1px solid #7F1D1D;
+    padding: 8px 12px;
+    text-align: center;
+}
+
+th {
+    background: linear-gradient(135deg, #DC2626, #7F1D1D);
+    color: white;
+}
+
+td {
+    color: #FCA5A5;
+}
+
+tr:nth-child(even) {
+    background: rgba(127, 29, 29, 0.15);
+}
+
+/* ------------SLOT MANAGEMENT------------ */
+body {
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #6B1D1D, #1A0707);
+    color: white;
+}
+
+h1, h3 {
+    text-align: center;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: rgba(15, 10, 10, 0.95);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+.form-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #FCA5A5;
+    background: #FFFFFF;
+    color: #111;
+    min-width: 150px;
+}
+
+button {
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #DC2626, #7F1D1D);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #B91C1C, #450A0A);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: rgba(15, 10, 10, 0.95);
+    box-shadow: 0 0 18px rgba(0,0,0,0.7);
+}
+
+th, td {
+    border: 1px solid #7F1D1D;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: linear-gradient(135deg, #DC2626, #7F1D1D);
+    color: white;
+}
+
+td {
+    color: #FCA5A5;
+}
+
+.enabled {
+    color: #22C55E;  
+    font-weight: bold;
+}
+
+.disabled {
+    color: #EF4444;   
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background: rgba(127, 29, 29, 0.15);
+}
+
+/* ------------REPORTS PAGE------------ */
+body {
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #6B1D1D, #1A0707);
+    color: white;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #FFFFFF;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: rgba(15, 10, 10, 0.95);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+.card p {
+    margin: 0;
+    font-size: 14px;
+    color: #FCA5A5;
+}
+
+.card h2 {
+    margin-top: 10px;
+    font-size: 26px;
+    color: #FFFFFF;
+}
+
+.section {
+    background: rgba(15, 10, 10, 0.95);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+.section h3 {
+    margin-bottom: 20px;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #7F1D1D;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: linear-gradient(135deg, #DC2626, #7F1D1D);
+    color: white;
+}
+
+td {
+    color: #FCA5A5;
+}
+
+tr:nth-child(even) {
+    background: rgba(127, 29, 29, 0.15);
+}
+
+canvas {
+    max-width: 100%;
+    margin-top: 10px;
+}
+

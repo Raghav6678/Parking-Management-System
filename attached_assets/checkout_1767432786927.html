@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vehicle Check-Out</title>
+      <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <div class="navbar">
+        🚧 Parking Management System
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+  <div class="checkout-container">
+    <h2>🚗 Vehicle Check-Out</h2>
+
+    <!-- Search Section -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Enter Ticket ID or Plate Number">
+      <button onclick="fetchTicket()">Fetch Ticket</button>
+    </div>
+
+    <!-- Ticket Details -->
+    <div class="ticket-box" id="ticketBox">
+      <h3>Ticket Details</h3>
+
+      <p><b>Vehicle No:</b> <span id="vehicleNo">-</span></p>
+      <p><b>Slot No:</b> <span id="slotNo">-</span></p>
+      <p><b>Check-In Time:</b> <span id="checkinTime">-</span></p>
+      <p><b>Current Time:</b> <span id="currentTime">-</span></p>
+      <p><b>Duration:</b> <span id="duration">-</span></p>
+      <p><b>Amount:</b> ₹<span id="amount">0</span></p>
+
+      <button class="confirm-btn" onclick="confirmExit()">Confirm Payment & Exit</button>
+    </div>
+
+    <p id="message"></p>
+
+  </div>
+
+  <script>
+    function fetchTicket() {
+
+  // Dummy static data (acts like DB response)
+  document.getElementById("vehicleNo").innerText = "DL8CAF1234";
+  document.getElementById("slotNo").innerText = "A1";
+
+  let checkin = "10:00 AM";
+  let current = new Date().toLocaleTimeString();
+
+  document.getElementById("checkinTime").innerText = checkin;
+  document.getElementById("currentTime").innerText = current;
+
+  // Dummy duration & fee logic
+  let hours = 3;
+  let fee = hours * 50;
+
+  document.getElementById("duration").innerText = hours + " Hours";
+  document.getElementById("amount").innerText = fee;
+
+  document.getElementById("ticketBox").style.display = "block";
+  document.getElementById("message").innerText = "";
+}
+
+
+function confirmExit() {
+
+  document.getElementById("message").innerText =
+    "✅ Payment Successful! Vehicle Exited.";
+
+  document.getElementById("ticketBox").style.display = "none";
+
+}
+
+  </script>
+</body>
+</html>

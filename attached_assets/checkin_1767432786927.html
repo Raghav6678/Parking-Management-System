@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Check-In</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        🚧 Parking Management System
+    </div>
+
+<div class="container">
+    <h1>Vehicle Check-In</h1>
+
+    <div id="checkin" class="page active">
+        <h2>Vehicle Check-In Form</h2>
+
+        <form id="vehicleForm">
+            <label for="vehicleNumber">Vehicle Number:</label>
+            <input type="text" id="vehicleNumber" name="vehicleNumber" placeholder="Enter vehicle number" required>
+
+            <label for="ownerName">Owner Name:</label>
+            <input type="text" id="ownerName" name="ownerName" placeholder="Enter owner name" required>
+
+            <label for="vehicleType">Vehicle Type:</label>
+            <select id="vehicleType" name="vehicleType" required>
+                <option value="">Select type</option>
+                <option value="Car">Car</option>
+                <option value="Bike">Bike</option>
+                <option value="Truck">Truck</option>
+            </select>
+
+            <label for="slot">Slot:</label>
+            <select id="slot" name="slot" required>
+                <option value="">Select slot</option>
+                <option value="slot1">Slot 1</option>
+                <option value="slot2">Slot 2</option>
+                <option value="slot3">Slot 3</option>
+                <option value="slot4">Slot 4</option>
+            </select>
+
+            <label for="checkinTime">Check-In Time:</label>
+            <input type="datetime-local" id="checkinTime" name="checkinTime" required>
+<div class="btn">
+            <input type="submit" value="Check In">
+            <button class="xbutton" type="button" onclick="window.location.href='dashboard.html'">
+    Go to Dashboard
+</button>
+</div>
+        </form>
+
+        <div id="result" style="margin-top:15px; color:green;"></div>
+    </div>
+</div>
+
+<script>
+    function showPage(pageId) {
+        const pages = document.getElementsByClassName('page');
+        for (let i = 0; i < pages.length; i++) {
+            pages[i].classList.remove('active');
+        }
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    document.getElementById('vehicleForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const vehicleNumber = document.getElementById('vehicleNumber').value;
+        const ownerName = document.getElementById('ownerName').value;
+        const vehicleType = document.getElementById('vehicleType').value;
+        const checkinTime = document.getElementById('checkinTime').value;
+
+        document.getElementById('result').innerHTML = 
+            `Vehicle <strong>${vehicleNumber}</strong> (${vehicleType}) checked in by <strong>${ownerName}</strong> at <strong>${checkinTime}</strong>.`;
+
+        document.getElementById('vehicleForm').reset();
+    });
+</script>
+
+</body>
+</html>

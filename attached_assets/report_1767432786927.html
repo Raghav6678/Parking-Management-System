@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Reports | Parking System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <h1>📊 Parking System – Reports Dashboard</h1>
+
+    <!-- 🔹 SUMMARY CARDS -->
+    <div class="summary">
+        <div class="card">
+            <p>Total Revenue</p>
+            <h2>₹ <span id="totalRevenue">0</span></h2>
+        </div>
+
+        <div class="card">
+            <p>Total Vehicles Parked</p>
+            <h2 id="totalVehicles">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Most Used Slot</p>
+            <h2 id="mostUsedSlot">-</h2>
+        </div>
+
+        <div class="card">
+            <p>Preferred Payment</p>
+            <h2 id="topPayment">-</h2>
+        </div>
+    </div>
+
+    <!-- 🔹 REVENUE REPORT -->
+    <div class="section">
+        <h3>💰 Revenue Report</h3>
+        <canvas id="revenueChart"></canvas>
+    </div>
+
+    <!-- 🔹 VEHICLE PARKING REPORT -->
+    <div class="section">
+        <h3>🚗 Vehicle Parking Trend</h3>
+        <canvas id="vehicleChart"></canvas>
+    </div>
+
+    <!-- 🔹 SLOT USAGE REPORT -->
+    <div class="section">
+        <h3>🅿️ Slot Usage Statistics</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Slot Number</th>
+                    <th>Total Usage</th>
+                </tr>
+            </thead>
+            <tbody id="slotTable"></tbody>
+        </table>
+    </div>
+
+    <!-- 🔹 PAYMENT METHOD REPORT -->
+    <div class="section">
+        <h3>💳 Payment Method Analysis</h3>
+        <canvas id="paymentChart"></canvas>
+    </div>
+
+    <script>
+        /* =======================
+           DUMMY DATA (SIMULATES DB)
+           ======================= */
+
+        const payments = [
+            { amount: 100, method: "Cash", date: "2025-01-01" },
+            { amount: 150, method: "UPI", date: "2025-01-01" },
+            { amount: 200, method: "Card", date: "2025-01-02" },
+            { amount: 120, method: "UPI", date: "2025-01-02" },
+            { amount: 180, method: "Cash", date: "2025-01-03" }
+        ];
+
+        const tickets = [
+            { slot: "C1", date: "2025-01-01" },
+            { slot: "C2", date: "2025-01-01" },
+            { slot: "EV1", date: "2025-01-02" },
+            { slot: "C1", date: "2025-01-02" },
+            { slot: "C1", date: "2025-01-03" }
+        ];
+
+        /* =======================
+           SUMMARY CALCULATIONS
+           ======================= */
+
+        const totalRevenue = payments.reduce((sum, p) => sum + p.amount, 0);
+        document.getElementById("totalRevenue").innerText = totalRevenue;
+
+        document.getElementById("totalVehicles").innerText = tickets.length;
+
+        /* Most used slot */
+        const slotCount = {};
+        tickets.forEach(t => slotCount[t.slot] = (slotCount[t.slot] || 0) + 1);
+        const mostUsed = Object.keys(slotCount).reduce((a, b) => slotCount[a] > slotCount[b] ? a : b);
+        document.getElementById("mostUsedSlot").innerText = mostUsed;
+
+        /* Preferred payment */
+        const paymentCount = {};
+        payments.forEach(p => paymentCount[p.method] = (paymentCount[p.method] || 0) + 1);
+        const topPayment = Object.keys(paymentCount).reduce((a, b) => paymentCount[a] > paymentCount[b] ? a : b);
+        document.getElementById("topPayment").innerText = topPayment;
+
+        /* =======================
+           REVENUE CHART
+           ======================= */
+
+        new Chart(document.getElementById("revenueChart"), {
+            type: "line",
+            data: {
+                labels: ["Day 1", "Day 2", "Day 3"],
+                datasets: [{
+                    label: "Revenue (₹)",
+                    data: [250, 320, 180],
+                    borderWidth: 2,
+                    fill: false
+                }]
+            }
+        });
+
+        /* =======================
+           VEHICLE CHART
+           ======================= */
+
+        new Chart(document.getElementById("vehicleChart"), {
+            type: "bar",
+            data: {
+                labels: ["Day 1", "Day 2", "Day 3"],
+                datasets: [{
+                    label: "Vehicles Parked",
+                    data: [2, 2, 1],
+                    borderWidth: 1
+                }]
+            }
+        });
+
+        /* =======================
+           SLOT USAGE TABLE
+           ======================= */
+
+        const slotTable = document.getElementById("slotTable");
+        Object.keys(slotCount).forEach(slot => {
+            slotTable.innerHTML += `
+        <tr>
+            <td>${slot}</td>
+            <td>${slotCount[slot]}</td>
+        </tr>`;
+        });
+
+        /* =======================
+           PAYMENT METHOD CHART
+           ======================= */
+
+        new Chart(document.getElementById("paymentChart"), {
+            type: "pie",
+            data: {
+                labels: Object.keys(paymentCount),
+                datasets: [{
+                    data: Object.values(paymentCount),
+                    borderWidth: 1
+                }]
+            }
+        });
+    </script>
+
+</body>
+
+</html>

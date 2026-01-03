@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Parking Slot Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+      <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="navbar">
+        🚧 Parking Management System
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+<h1>Parking Slot Map</h1>
+
+<!-- Tools Section -->
+<div class="tools">
+    <input type="text" id="searchBox" placeholder="Search Slot Number..." onkeyup="loadSlots()">
+    
+    <select id="filterType" onchange="loadSlots()">
+        <option value="all">All Types</option>
+        <option value="Car">Car</option>
+        <option value="Bike">Bike</option>
+        <option value="SUV">SUV</option>
+        <option value="Handicap">Handicap</option>
+        <option value="EV Charging">EV Charging</option>
+        <option value="Truck">Truck</option>
+        <option value="Bicycle">Bicycle</option>
+        <option value="Scooter">Scooter</option>
+    </select>
+
+    <select id="filterStatus" onchange="loadSlots()">
+        <option value="all">All Status</option>
+        <option value="free">Free</option>
+        <option value="occupied">Occupied</option>
+    </select>
+</div>
+
+<!-- Slot Grid -->
+<div class="slot-container" id="slotContainer"></div>
+
+<!-- Details Panel -->
+<div id="detailsBox">
+    <h3>Slot Details</h3>
+    <p id="slotInfo"></p>
+    <button onclick="toggleStatus()">Toggle Status</button>
+</div>
+
+<script>
+/* 🚗 Slot Data (Backend Later) */
+let slots = [
+    { slot_id: 1, slot_number: "C1", slot_type: "Car", status: "free" },
+    { slot_id: 2, slot_number: "C2", slot_type: "Car", status: "occupied" },
+    { slot_id: 3, slot_number: "B1", slot_type: "Bike", status: "free" },
+    { slot_id: 4, slot_number: "B2", slot_type: "Bike", status: "occupied" },
+    { slot_id: 5, slot_number: "SUV1", slot_type: "SUV", status: "free" },
+    { slot_id: 6, slot_number: "SUV2", slot_type: "SUV", status: "occupied" },
+    { slot_id: 7, slot_number: "H1", slot_type: "Handicap", status: "free" },
+    { slot_id: 8, slot_number: "H2", slot_type: "Handicap", status: "occupied" },
+    { slot_id: 9, slot_number: "EV1", slot_type: "EV Charging", status: "free" },
+    { slot_id: 10, slot_number: "EV2", slot_type: "EV Charging", status: "occupied" },
+    { slot_id: 11, slot_number: "T1", slot_type: "Truck", status: "free" },
+    { slot_id: 12, slot_number: "T2", slot_type: "Truck", status: "occupied" },
+    { slot_id: 13, slot_number: "BC1", slot_type: "Bicycle", status: "free" },
+    { slot_id: 14, slot_number: "BC2", slot_type: "Bicycle", status: "occupied" },
+    { slot_id: 15, slot_number: "SC1", slot_type: "Scooter", status: "free" },
+    { slot_id: 16, slot_number: "SC2", slot_type: "Scooter", status: "occupied" }
+];
+
+let selectedSlot = null;
+
+/* 🎨 Icons for Slot Types */
+function getIcon(type) {
+    switch(type) {
+        case "Car": return "🚗";
+        case "Bike": return "🏍️";
+        case "SUV": return "🚙";
+        case "Handicap": return "♿";
+        case "EV Charging": return "🔌";
+        case "Truck": return "🚚";
+        case "Bicycle": return "🚴";
+        case "Scooter": return "🛵";
+        default: return "⬜";
+    }
+}
+
+/* 🔄 Load All Slots Onto Page */
+function loadSlots() {
+    const container = document.getElementById("slotContainer");
+    container.innerHTML = "";
+
+    const filterType = document.getElementById("filterType").value;
+    const filterStatus = document.getElementById("filterStatus").value;
+    const searchText = document.getElementById("searchBox").value.toLowerCase();
+
+    slots
+        .filter(slot => (filterType === "all" || slot.slot_type === filterType))
+        .filter(slot => (filterStatus === "all" || slot.status === filterStatus))
+        .filter(slot => slot.slot_number.toLowerCase().includes(searchText))
+        .forEach(slot => {
+            let div = document.createElement("div");
+            div.className = `slot ${slot.status}`;
+            div.innerHTML = `${getIcon(slot.slot_type)}<br>${slot.slot_number}`;
+            div.onclick = () => showDetails(slot.slot_id);
+            container.appendChild(div);
+        });
+}
+
+/* ℹ️ Show Slot Details on Click */
+function showDetails(id) {
+    selectedSlot = slots.find(s => s.slot_id === id);
+
+    document.getElementById("slotInfo").innerHTML = `
+        <b>Slot:</b> ${selectedSlot.slot_number}<br>
+        <b>Type:</b> ${selectedSlot.slot_type}<br>
+        <b>Status:</b> 
+        <span style="color:${selectedSlot.status === "free" ? "#2ecc71" : "#e74c3c"}">
+            ${selectedSlot.status.toUpperCase()}
+        </span>
+    `;
+
+    document.getElementById("detailsBox").style.display = "block";
+}
+
+/* 🔁 Toggle Free ↔ Occupied */
+function toggleStatus() {
+    selectedSlot.status =
+        selectedSlot.status === "free" ? "occupied" : "free";
+
+    loadSlots();
+    showDetails(selectedSlot.slot_id);
+}
+
+/* Start */
+loadSlots();
+</script>
+
+</body>
+</html>

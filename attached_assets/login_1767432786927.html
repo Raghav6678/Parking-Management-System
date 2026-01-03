@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Parking System Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ===== TOP NAVBAR / HEADING ===== -->
+    <div class="navbar">
+        🚧 Parking Management System
+    </div>
+
+    <!-- ===== LOGIN BOX CENTER ===== -->
+    <div class="center-box">
+        <div class="login-box">
+            <h3>Employee Login</h3>
+
+            <input type="text" placeholder="Username" id="username">
+            <input type="password" placeholder="Password" id="password">
+
+            <button onclick="login()">Login</button>
+
+            <p class="note">Demo Login: admin / admin</p>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+
+            if (user === "john" && pass === "john123") {
+                alert("Login Successful!");
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Invalid Username or Password!");
+            }
+        }
+    </script>
+
+</body>
+
+</html>

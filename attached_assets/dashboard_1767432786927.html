@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Parking System Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <div class="navbar">
+        🚧 Parking Management System
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- ===== DASHBOARD CONTENT ===== -->
+    <div class="dashboard">
+        <h1>Current Statistics</h1>
+        <!-- ===== STAT CARDS ===== -->
+        <div class="card-container">
+            <div class="card">
+                <h2 id="totalSlots">50</h2>
+                <p>Total Slots</p>
+            </div>
+
+            <div class="card">
+                <h2 id="freeSlots">22</h2>
+                <p>Free Slots</p>
+            </div>
+
+            <div class="card">
+                <h2 id="occupiedSlots">28</h2>
+                <p>Occupied Slots</p>
+            </div>
+
+            <div class="card">
+                <h2 id="activeTickets">18</h2>
+                <p>Active Tickets</p>
+            </div>
+
+            <div class="card">
+                <h2 id="todayRevenue">₹3450</h2>
+                <p>Today's Revenue</p>
+            </div>
+        </div>
+
+        <!-- ===== NAVIGATION BUTTONS ===== -->
+        <div class="navSection">
+            <h1>Navigation</h1>
+
+            <div class="nav-buttons">
+                <div class="nav-btn" onclick="goTo('slotmap.html')">Slot Map</div>
+                <div class="nav-btn" onclick="goTo('checkin.html')">Vehicle Check-In</div>
+                <div class="nav-btn" onclick="goTo('checkout.html')">Vehicle Check-Out</div>
+                <div class="nav-btn" onclick="goTo('payments.html')">Payments</div>
+                <div class="nav-btn" onclick="goTo('employees.html')">Employees</div>
+                <div class="nav-btn" onclick="goTo('report.html')">Reports</div>
+                <div class="nav-btn" onclick="goTo('slotmanagement.html')">Slot Management</div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function goTo(page) {
+            window.location.href = page;
+        }
+
+        function logout() {
+            alert("Logged out successfully!");
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>
